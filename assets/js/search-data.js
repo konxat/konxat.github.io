@@ -46,7 +46,7 @@ ninja.data = [{
           },
         },{id: "nav-games",
           title: "games",
-          description: "The ChARIsma group",
+          description: "",
           section: "Navigation",
           handler: () => {
             window.location.href = "/games/";
