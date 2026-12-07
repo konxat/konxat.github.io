@@ -1,7 +1,7 @@
 ---
-layout: games
-permalink: /games/
-title: games
+layout: page
+permalink: /RadiationTracks/
+title: Radiation Tracks Lab
 nav: true
 nav_order: 8
 ---
