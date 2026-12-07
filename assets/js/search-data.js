@@ -44,6 +44,13 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/people/";
           },
+        },{id: "nav-games",
+          title: "games",
+          description: "The ChARIsma group",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/games/";
+          },
         },{id: "post-a-post-with-image-galleries",
       
         title: "a post with image galleries",
