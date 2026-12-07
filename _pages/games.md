@@ -6,6 +6,6 @@ nav: true
 nav_order: 8
 
 
-Start!
+Start
 
 ---
