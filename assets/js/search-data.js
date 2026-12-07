@@ -44,12 +44,12 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/people/";
           },
-        },{id: "nav-games",
-          title: "games",
+        },{id: "nav-radiation-tracks-lab",
+          title: "Radiation Tracks Lab",
           description: "",
           section: "Navigation",
           handler: () => {
-            window.location.href = "/games/";
+            window.location.href = "/RadiationTracks/";
           },
         },{id: "post-a-post-with-image-galleries",
       
