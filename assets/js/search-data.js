@@ -45,7 +45,7 @@ ninja.data = [{
             window.location.href = "/people/";
           },
         },{id: "nav-games",
-          title: "Games",
+          title: "games",
           description: "",
           section: "Navigation",
           handler: () => {
