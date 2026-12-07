@@ -6,4 +6,4 @@ nav: true
 nav_order: 8
 ---
 
-{% include_relative ../assets/games/radiation_dna_game.html %}
+<iframe src="../assets/games/radiation_dna_game.html" title="Game" width="100%" height="600"></iframe>
