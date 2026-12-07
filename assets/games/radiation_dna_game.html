@@ -240,7 +240,7 @@
                     <h1>Radiation Track Lab</h1>
                 </div>
             </div>
-            <div class="header-note">One beam, three materials. Compare ionization tracks and DNA exposure in real time.</div>
+            <div class="header-note">One beam, three materials. Compare particle tracks and material response in real time.</div>
         </header>
 
         <main>
@@ -284,7 +284,7 @@
                         <div class="legend">
                             <span style="color:#fff">track</span>
                             <span style="color:#ff7b7b">ionization</span>
-                            <span style="color:#8de969">DNA model</span>
+                            <span style="color:#8de969">detector</span>
                         </div>
                     </div>
                     <div class="canvas-wrap">
@@ -315,7 +315,7 @@
                     <div class="analysis-grid">
                         <div class="insight"><strong>Track shape</strong>Why is an alpha track straighter than a beta track? Discuss mass, charge, and momentum transfer.</div>
                         <div class="insight"><strong>Stopping power</strong>Does higher density always mean more interactions? Compare range, energy loss, and the type of radiation.</div>
-                        <div class="insight"><strong>DNA connection</strong>Ionization in tissue can create reactive water species and direct DNA lesions. Count how many tracks reach the DNA model.</div>
+                        <div class="insight"><strong>Transmission</strong>Count how many particles reach the detector. Compare this with the number and density of interactions along each track.</div>
                     </div>
                     <p class="disclaimer">Educational model: ranges and event probabilities are qualitative and normalized for equal display distance; they are not dosimetry predictions. Real interactions also depend strongly on particle energy and material composition.</p>
                 </section>
@@ -410,11 +410,11 @@
                 ctx.lineTo(x + 1, height);
                 ctx.stroke();
 
-                drawDNA(x + laneWidth / 2, bottom + 8);
+                drawDetector(x + laneWidth / 2, bottom + 8);
 
                 ctx.fillStyle = 'rgba(255,255,255,.5)';
                 ctx.font = '10px Inter, sans-serif';
-                ctx.fillText('DNA model', x + laneWidth / 2, bottom + 34);
+                ctx.fillText('detector', x + laneWidth / 2, bottom + 34);
             });
 
             ctx.setLineDash([5, 7]);
@@ -466,25 +466,21 @@
             }
         }
 
-        function drawDNA(x, y) {
+        function drawDetector(x, y) {
             ctx.save();
             ctx.translate(x, y);
             ctx.strokeStyle = '#8de969';
             ctx.lineWidth = 2;
             ctx.beginPath();
-            for (let i = -18; i <= 18; i += 2) {
-                const py = (i + 18) * .5;
-                const px = Math.sin(i * .35) * 7;
-                if (i === -18) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-            }
+            ctx.moveTo(-18, 9);
+            ctx.lineTo(18, 9);
             ctx.stroke();
-            ctx.beginPath();
-            for (let i = -18; i <= 18; i += 2) {
-                const py = (i + 18) * .5;
-                const px = -Math.sin(i * .35) * 7;
-                if (i === -18) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            for (let dx = -15; dx <= 15; dx += 10) {
+                ctx.beginPath();
+                ctx.moveTo(dx, 6);
+                ctx.lineTo(dx, 12);
+                ctx.stroke();
             }
-            ctx.stroke();
             ctx.restore();
         }
 
